@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nyahaha</title>
+  <link rel="icon" href="https://mariterbang.io/download/9I5sdcLh.jpg" type="image/jpg">
+  <style>
+  .running-text {
+  overflow: hidden; /* Sembunyikan teks di luar area */
+  white-space: nowrap; /* Teks tidak turun baris */
+  width: 100%;
+}
+.marquee-content {
+  display: inline-block;
+  padding-left: 100%; /* Mulai dari luar layar */
+  animation: marquee 15s linear infinite; /* Nama anim, durasi, timing, loop */
+}
+@keyframes marquee {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-100%, 0); }
+}
+/* Untuk arah sebaliknya */
+/* @keyframes marquee-reverse {
+  0% { transform: translate(-100%, 0); }
+  100% { transform: translate(0, 0); }
+} */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('https://mariterbang.io/download/9I5sdcLh.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      backdrop-filter: blur(2px);
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 20px;
+      margin-top: 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px #000;
+      position: relative;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-family: 'Fruktur', cursive;
+      font-size: 40px;
+      color:rgb(238, 12, 12);
+      text-shadow: 0 0 10px rgba(248, 228, 228, 0.5);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      resize: vertical;
+      height: 160px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin-top: 20px;
+      background: rgba(20, 20, 20, 0.95);
+      background: #fff;
+      color: #000;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+    }
+
+    th {
+      background: linear-gradient(135deg, #700000, #000000);
+      color: #fff;
+      padding: 14px;
+      text-transform: uppercase;
+      font-family: 'Fruktur', cursive;
+      font-size: 18px;
+      letter-spacing: 1px;
+      border-bottom: 2px solid #ff0000;
+    }
+
+    td {
+      padding: 12px;
+      text-align: left;
+      background-color: #1a1a1a;
+      border-bottom: 1px solid #333;
+      transition: background 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    td:hover {
+      background-color:rgb(163, 144, 144);
+      box-shadow: inset 0 0 8px #ff0000;
+    }
+
+    td.selected {
+      background-color: #350000 !important;
+      box-shadow: inset 0 0 10px #ff5555;
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: #aaa;
+    }
+
+    #copyTarget {
+      position: absolute;
+      left: -9999px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        margin: 10px;
+        padding: 15px;
+      }
+
+      table, thead, tbody, th, td, tr {
+        font-size: 14px;
+      }
+    }
+
+    button.copy-btn {
+      font-size: 11px;
+      padding: 2px 6px;
+      margin-top: 4px;
+      cursor: pointer;
+      background-color: #AB2B5E;
+      border: none;
+      color: rgb(255, 255, 255);
+      border-radius: 4px;
+    }
+
+    button.copy-btn:hover {
+      background-color: #ABA32B;
+      
+    }
+    .popup-container {
+    position: fixed; /* Tetap di tempat */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Latar belakang semi-transparan */
+    display: none; /* Sembunyikan secara default */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Pastikan di atas konten lain */
+}
+
+.popup-content {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    position: relative;
+    max-width: 90%;
+    text-align: center;
+}
+
+.popup-content img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 10px auto;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #aaa;
+}
+
+/* Animasi (opsional) */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.popup-container.show {
+    display: flex;
+    animation: fadeIn 0.3s ease-out forwards;
+}
+ </style>
+</head>
+<body>
+<!-- Pop Up Gambar -->
+    <div id="imagePopup" class="popup-container">
+        <div class="popup-content">
+            <span class="close-btn" onclick="closePopup()">&times;</span>
+            <img src="https://media.tenor.com/k5MKOvZiGvgAAAAM/cabby-cabby-cat.gif" alt="Gambar Pop Up">
+        </div>
+    </div>
+<div class="running-text">
+  <div class="marquee-content">
+    JANGAN LUPA TARO KE EXCEL KALO UDAH, AWAS LUPA!
+  </div>
+</div>
+  <div class="container">
+    <h2>LALALALALA</h2>
+    <textarea id="input" placeholder="Taro disini kocak"></textarea>
+
+    <div id="tableContainer" style="overflow-x:auto;">
+      <table id="outputTable" style="display:none;">
+        <thead>
+          <tr>
+            <th>
+              Nama<br>
+              <button onclick="copyNamaID()" class="copy-btn">Copy Nama & ID</button>
+            </th>
+            <th>ID</th>
+            <th>Keterangan</th>
+            <th>
+              Amount<br>
+              <button onclick="copyAllAmounts()" class="copy-btn">Copy Disini</button>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="outputBody"></tbody>
+      </table>
+    </div>
+
+    <div class="copyright">Rebuild by <strong>LOLOLOLO</strong></div>
+    <textarea id="copyTarget">LOLOLOLOLO</textarea>
+  </div>
+
+  <script>
+    const inputBox = document.getElementById("input");
+    const outputBody = document.getElementById("outputBody");
+    const outputTable = document.getElementById("outputTable");
+    let isCtrlPressed = false;
+    let isDragging = false;
+    let startCell = null;
+    let selectedCells = [];
+
+    // Deteksi tombol Ctrl
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Control') {
+        isCtrlPressed = true;
+        document.querySelectorAll('td').forEach(td => {
+          td.style.cursor = 'cell';
+        });
+      }
+      
+      // Handle Ctrl+C
+      if (e.ctrlKey && e.key === 'c' && selectedCells.length > 0) {
+        e.preventDefault();
+        copySelectedToClipboard();
+      }
+    });
+
+    document.addEventListener('keyup', (e) => {
+      if (e.key === 'Control') {
+        isCtrlPressed = false;
+        document.querySelectorAll('td').forEach(td => {
+          td.style.cursor = 'pointer';
+        });
+        isDragging = false;
+        startCell = null;
+      }
+    });
+
+    // Fungsi untuk mendapatkan semua sel antara dua titik
+    function getCellsBetween(start, end) {
+      const cells = [];
+      const startRow = start.parentNode.rowIndex;
+      const endRow = end.parentNode.rowIndex;
+      const startCol = start.cellIndex;
+      const endCol = end.cellIndex;
+
+      const rowStart = Math.min(startRow, endRow);
+      const rowEnd = Math.max(startRow, endRow);
+      const colStart = Math.min(startCol, endCol);
+      const colEnd = Math.max(startCol, endCol);
+
+      const rows = outputTable.rows;
+
+      for (let i = rowStart; i <= rowEnd; i++) {
+        for (let j = colStart; j <= colEnd; j++) {
+          if (rows[i] && rows[i].cells[j]) {
+            cells.push(rows[i].cells[j]);
+          }
+        }
+      }
+
+      return cells;
+    }
+
+    // Event listeners untuk drag selection
+    document.addEventListener('mousedown', (e) => {
+      if (isCtrlPressed && e.target.tagName === 'TD') {
+        isDragging = true;
+        startCell = e.target;
+        clearSelection();
+        startCell.classList.add('selected');
+        selectedCells.push(startCell);
+      } else if (e.target.tagName === 'TD') {
+        clearSelection();
+        const range = document.createRange();
+        range.selectNode(e.target);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+        document.execCommand("copy");
+        window.getSelection().removeAllRanges();
+
+        e.target.style.backgroundColor = "#d4edda";
+        setTimeout(() => {
+          e.target.style.backgroundColor = "";
+        }, 300);
+      }
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (isDragging && isCtrlPressed && e.target.tagName === 'TD') {
+        const endCell = e.target;
+        const cellsToSelect = getCellsBetween(startCell, endCell);
+        clearSelection();
+        cellsToSelect.forEach(cell => {
+          cell.classList.add('selected');
+          selectedCells.push(cell);
+        });
+      }
+    });
+
+    document.addEventListener('mouseup', () => {
+      isDragging = false;
+    });
+
+    function clearSelection() {
+      document.querySelectorAll('td.selected').forEach(cell => {
+        cell.classList.remove('selected');
+      });
+      selectedCells = [];
+    }
+
+    function copySelectedToClipboard() {
+      if (selectedCells.length === 0) return;
+      
+      // Kelompokkan per baris
+      const rows = {};
+      selectedCells.forEach(cell => {
+        const rowIndex = cell.parentNode.rowIndex;
+        if (!rows[rowIndex]) {
+          rows[rowIndex] = [];
+        }
+        rows[rowIndex].push(cell);
+      });
+      
+      // Format teks untuk clipboard
+      let clipboardText = '';
+      Object.values(rows).forEach(rowCells => {
+        rowCells.sort((a, b) => a.cellIndex - b.cellIndex);
+        clipboardText += rowCells.map(cell => cell.textContent).join('\t') + '\n';
+      });
+      
+      // Salin ke clipboard
+      navigator.clipboard.writeText(clipboardText.trim())
+        .then(() => {
+          // Efek visual
+          selectedCells.forEach(cell => {
+            cell.style.backgroundColor = '#d4edda';
+            setTimeout(() => {
+              cell.style.backgroundColor = '';
+            }, 300);
+          });
+        })
+        .catch(() => {
+          // Fallback untuk browser lama
+          const copyTarget = document.getElementById('copyTarget');
+          copyTarget.value = clipboardText.trim();
+          copyTarget.select();
+          document.execCommand('copy');
+        });
+    }
+function copyAllAmounts() {
+      const rows = outputTable.querySelectorAll("tbody tr");
+      const amounts = [];
+
+      rows.forEach(row => {
+        const amountCell = row.cells[3];
+        if (amountCell) {
+          amounts.push(amountCell.textContent.trim());
+        }
+      });
+
+      const result = amounts.join("\n");
+
+      navigator.clipboard.writeText(result)
+        .then(() => {
+          rows.forEach(row => {
+            const amountCell = row.cells[3];
+            amountCell.style.backgroundColor = "#d4edda";
+            setTimeout(() => {
+              amountCell.style.backgroundColor = "";
+            }, 300);
+          });
+        })
+        .catch(() => {
+          const copyTarget = document.getElementById("copyTarget");
+          copyTarget.value = result;
+          copyTarget.select();
+          document.execCommand("copy");
+        });
+    }
+
+    function copyNamaID() {
+      const rows = outputTable.querySelectorAll("tbody tr");
+      const pairs = [];
+
+      rows.forEach(row => {
+        const nama = row.cells[0]?.textContent.trim();
+        const id = row.cells[1]?.textContent.trim();
+        if (nama && id) {
+          pairs.push(nama + "\t" + id);
+        }
+      });
+
+      const result = pairs.join("\n");
+
+      navigator.clipboard.writeText(result)
+        .then(() => {
+          rows.forEach(row => {
+            const namaCell = row.cells[0];
+            const idCell = row.cells[1];
+            [namaCell, idCell].forEach(cell => {
+              cell.style.backgroundColor = "#d4edda";
+              setTimeout(() => {
+                cell.style.backgroundColor = "";
+              }, 300);
+            });
+          });
+        })
+        .catch(() => {
+          const copyTarget = document.getElementById("copyTarget");
+          copyTarget.value = result;
+          copyTarget.select();
+          document.execCommand("copy");
+        });
+    }
+
+    inputBox.addEventListener("input", () => {
+      const text = inputBox.value.trim();
+      const lines = text.split("\n").map(line => line.trim()).filter(Boolean);
+
+      outputBody.innerHTML = "";
+      clearSelection();
+
+      for (let i = 0; i <= lines.length - 4; i++) {
+        const id = lines[i];
+        const line2 = lines[i + 1];
+        const line3 = lines[i + 2];
+        const line4 = lines[i + 3];
+
+        if (!line2.includes("Withdraw") || !line4.includes(",")) continue;
+
+        const parts = line2.split("\t");
+        const keterangan = parts[0];
+        const rawAmount = parts[2].replace(/,/g, "").trim();
+        const bankInfo = line4.split(",").map(x => x.trim());
+        const bank = bankInfo[0]?.toLowerCase();
+        const nama = bankInfo[2] || "";
+
+        let finalAmount = parseInt(rawAmount);
+        if (bank === "gopay" || bank === "linkaja") finalAmount += 1000;
+        if (bank === "ocbc" || bank === "bni" || bank === "bsi" || bank === "permata" || bank === "cimb" || bank === "jago" || bank === "danamon" || bank === "bankjago" || bank === "cimbniaga" || bank === "sinarmas" || bank === "mandiri") finalAmount +=2500
+        finalAmount = "-" + finalAmount;
+
+        // Buat row tabel
+        const row = document.createElement("tr");
+
+        [nama, id, keterangan, finalAmount].forEach(value => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.appendChild(cell);
+        });
+
+        outputBody.appendChild(row);
+        i += 3;
+      }
+
+      outputTable.style.display = outputBody.innerHTML ? "table" : "none";
+    });
+    
+    document.addEventListener('DOMContentLoaded', function() {
+    const popup = document.getElementById('imagePopup');
+    const duration = 5000; // Durasi dalam milidetik (5 detik)
+
+    // Fungsi untuk menampilkan pop-up
+    function showPopup() {
+        popup.classList.add('show');
+    }
+
+    // Fungsi untuk menutup pop-up
+    function closePopup() {
+        popup.classList.remove('show');
+    }
+
+    // Tampilkan pop-up saat halaman dimuat
+    showPopup();
+
+    // Atur waktu untuk menutup pop-up secara otomatis
+    setTimeout(function() {
+        closePopup();
+    }, duration);
+
+    // Tambahkan event listener untuk tombol tutup
+    document.querySelector('.close-btn').addEventListener('click', closePopup);
+});
+// Dapatkan elemen pop-up
+const imagePopup = document.getElementById('imagePopup');
+let inactivityTimer;
+const inactivityTime = 7000; // 1 menit (60 detik * 1000ms)
+ // Fungsi untuk menampilkan pop-up
+    function showPopup() {
+    imagePopup.classList.add('show');
+}
+
+// Fungsi untuk menutup pop-up (opsional, tapi disarankan)
+function closePopup() {
+    imagePopup.style.display = 'none';
+}
+// Reset timer setiap ada aktivitas (mouse, scroll, key)
+    function resetTimer() {
+        clearTimeout(inactivityTimer);
+        inactivityTimer = setTimeout(showPopup, 			inactivityTime);
+}        
+// Set waktu tunggu 1 menit (60000 milidetik)
+// Jika ingin 1 menit, gunakan 60000. Contoh ini 1 menit.
+setTimeout(showPopup, 7000); // 1000 milidetik = 1 detik, jadi 60000 = 1 menit
+
+  </script>
+</body>
+</html>
